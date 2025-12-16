@@ -7,6 +7,7 @@ app = FastAPI()
 API_KEY = os.getenv("API_KEY")
 SCRIPT_PATH = os.getenv("SCRIPT_PATH")
 
+DEBUG=True
 
 @app.post("/execute_reload")
 async def execute_reload(x_api_key: str = Header(None)):
@@ -27,4 +28,6 @@ async def execute_reload(x_api_key: str = Header(None)):
     except subprocess.TimeoutExpired:
         raise HTTPException(status_code=408, detail="Script execution timeout")
     except Exception as e:
+        if DEBUG:
+            raise
         raise HTTPException(status_code=500, detail=f"Execution failed: {str(e)}")
