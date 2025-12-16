@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Script Executor - Settings</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Script Executor Settings</h1>
+            <p class="subtitle">Configure your script execution environment and preferences</p>
+        </header>
+
+        <div id="notification" class="notification hidden"></div>
+
+        <form id="settingsForm">
+            <!-- User Information Section -->
+            <section class="settings-section">
+                <h2>User Information & AI Context</h2>
+                <p class="section-description">This information will be passed to AI systems and included in logs for context.</p>
+
+                <div class="form-group">
+                    <label for="user_name">User Name</label>
+                    <input type="text" id="user_name" name="user_name" placeholder="e.g., John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="user_role">User Role</label>
+                    <input type="text" id="user_role" name="user_role" placeholder="e.g., DevOps Engineer">
+                </div>
+
+                <div class="form-group">
+                    <label for="user_context">Additional Context</label>
+                    <textarea id="user_context" name="user_context" rows="3" placeholder="Any additional context to provide to AI systems..."></textarea>
+                </div>
+            </section>
+
+            <!-- Time Availability Section -->
+            <section class="settings-section">
+                <h2>Time Availability & Schedule</h2>
+                <p class="section-description">Define your work hours and timezone for scheduled script executions.</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="timezone">Timezone</label>
+                        <input type="text" id="timezone" name="timezone" placeholder="e.g., UTC, America/New_York">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="work_hours_start">Work Hours Start</label>
+                        <input type="time" id="work_hours_start" name="work_hours_start">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="work_hours_end">Work Hours End</label>
+                        <input type="time" id="work_hours_end" name="work_hours_end">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Work Days</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="work_days" value="Monday"> Monday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="work_days" value="Tuesday"> Tuesday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="work_days" value="Wednesday"> Wednesday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="work_days" value="Thursday"> Thursday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="work_days" value="Friday"> Friday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="work_days" value="Saturday"> Saturday
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="work_days" value="Sunday"> Sunday
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Script Execution Settings -->
+            <section class="settings-section">
+                <h2>Script Execution Settings</h2>
+                <p class="section-description">Configure how scripts are executed.</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="default_timeout">Default Timeout (seconds)</label>
+                        <input type="number" id="default_timeout" name="default_timeout" min="1" max="300">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="max_concurrent_executions">Max Concurrent Executions</label>
+                        <input type="number" id="max_concurrent_executions" name="max_concurrent_executions" min="1" max="20">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="enable_auto_retry" name="enable_auto_retry">
+                        Enable Auto Retry on Failure
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="max_retries">Max Retries</label>
+                    <input type="number" id="max_retries" name="max_retries" min="0" max="10">
+                </div>
+            </section>
+
+            <!-- Notification Settings -->
+            <section class="settings-section">
+                <h2>Notification Settings</h2>
+                <p class="section-description">Configure how you want to be notified about script executions.</p>
+
+                <div class="form-group">
+                    <label for="notification_email">Notification Email</label>
+                    <input type="email" id="notification_email" name="notification_email" placeholder="user@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="webhook_url">Webhook URL</label>
+                    <input type="url" id="webhook_url" name="webhook_url" placeholder="https://your-webhook-url.com/endpoint">
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="notify_on_success" name="notify_on_success">
+                        Notify on Successful Execution
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="notify_on_failure" name="notify_on_failure">
+                        Notify on Failed Execution
+                    </label>
+                </div>
+            </section>
+
+            <!-- Environment Variables -->
+            <section class="settings-section">
+                <h2>Custom Environment Variables</h2>
+                <p class="section-description">Define custom environment variables to be passed to script executions.</p>
+
+                <div class="form-group">
+                    <label for="custom_env_vars">Environment Variables (JSON format)</label>
+                    <textarea id="custom_env_vars" name="custom_env_vars" rows="5" placeholder='{"VAR_NAME": "value", "ANOTHER_VAR": "another_value"}'></textarea>
+                    <small class="help-text">Enter a valid JSON object with key-value pairs</small>
+                </div>
+            </section>
+
+            <!-- Logging Settings -->
+            <section class="settings-section">
+                <h2>Logging & Retention</h2>
+                <p class="section-description">Configure logging behavior and data retention.</p>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="enable_detailed_logging" name="enable_detailed_logging">
+                        Enable Detailed Logging
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="log_retention_days">Log Retention (days)</label>
+                    <input type="number" id="log_retention_days" name="log_retention_days" min="1" max="365">
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Save Settings</button>
+                <button type="button" id="resetBtn" class="btn btn-secondary">Reset to Defaults</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
