@@ -1,0 +1,10 @@
+services:
+  api:
+    image: ghcr.io/utorque/simple-api-script-executor:main
+    ports:
+      - "8000:8000"
+    environment:
+      - API_KEY=${API_KEY}
+      - SCRIPT_PATH=${SCRIPT_PATH}
+    volumes:
+      - ${SCRIPT_PATH}:${SCRIPT_PATH}:ro
