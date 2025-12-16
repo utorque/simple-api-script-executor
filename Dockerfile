@@ -9,6 +9,7 @@ COPY app.py .
 COPY database.py .
 COPY models.py .
 COPY schemas.py .
+COPY migrate.py .
 COPY static/ ./static/
 
 CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]

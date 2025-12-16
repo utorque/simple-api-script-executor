@@ -128,6 +128,31 @@ Configuration is stored in a SQLite database (`config.db`) with a single `user_c
 
 The database is automatically created on first run.
 
+### Database Migrations
+
+When updating the application with schema changes, use the migration script:
+
+```bash
+python migrate.py
+```
+
+This script will:
+1. Create a timestamped backup of your current database (e.g., `config_backup_20231216_143022.db`)
+2. Update the schema to match the latest model
+3. Preserve all existing configuration data
+
+**In Production (Docker):**
+
+```bash
+# Access the running container
+docker exec -it <container_name> python migrate.py
+
+# Or copy the script and run it on the database file
+docker cp <container_name>:/app/config.db ./config.db
+python migrate.py
+docker cp ./config.db <container_name>:/app/config.db
+```
+
 ## Default Values
 
 ```python
